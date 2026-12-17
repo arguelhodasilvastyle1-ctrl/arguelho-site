@@ -611,7 +611,7 @@
   <section class="block" id="blockExtras">
     <div class="block-head">
       <span class="block-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></span>
-      <div class="titles"><h2>9 · Extras</h2><p>Altura, deslocamento, alimentação e cartão</p></div>
+      <div class="titles"><h2>9 · Extras</h2><p>Altura, deslocamento e cartão</p></div>
     </div>
     <div class="block-body">
       <div class="checkrow">
@@ -648,19 +648,6 @@
             <span class="field-label">Valor por km</span>
             <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" data-price="deslocKm" aria-label="Valor por km" /><span class="suffix">/km</span></span>
           </div>
-        </div>
-      </div>
-      <div class="checkrow">
-        <div class="cr-text">
-          <p class="cr-label">Alimentação</p>
-          <p class="cr-desc">Almoço/lanche da equipe no dia do serviço</p>
-        </div>
-        <button type="button" class="toggle" role="switch" data-toggle="alimOn" aria-label="Ligar alimentação"></button>
-      </div>
-      <div class="cond" id="condAlim" hidden>
-        <div>
-          <span class="field-label">Valor da alimentação</span>
-          <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" data-price="alim" aria-label="Valor da alimentação" /></span>
         </div>
       </div>
       <div class="checkrow">
@@ -841,7 +828,7 @@
     eletricaCabo25:16, eletricaCabo40:22, eletricaCabo60:30,
     eletricaKit:95, eletricaMaoObra:200,
     suporteParede:45, suporteReforcado:90, suporteTelhado:150,
-    miudo:20, andaime:280, alim:40, deslocKm:3, cartaoPct:6,
+    miudo:20, andaime:280, deslocKm:3, cartaoPct:6,
     custoMetroTubulacao:62, custoInfraPonto:300, custoInfraMetro:20,
     custoEletricaKit:60, custoCabo25:8, custoCabo40:12, custoCabo60:17,
     custoAndaime:140, custoDeslocKm:1.9, maoObraMinima:380, maoObraInfra:250,
@@ -874,7 +861,7 @@
     infraOn:false, infraPontos:1, infraMetrosExtras:0,
     eletricaOn:false, eletricaMetros:8, bitola:"2.5", dificuldade:"media",
     suporteTipo:"parede", suporteModo:"incluso",
-    miudoOn:true, andaimeOn:false, alimOn:false, deslocOn:false, deslocKmTotal:10,
+    miudoOn:true, andaimeOn:false, deslocOn:false, deslocKmTotal:10,
     cartaoOn:false, parcelas:3, validadeDias:7,
     clienteNome:"", seuNome:""
   };
@@ -985,9 +972,6 @@
       lines.push({label:"Material miúdo e consumíveis " + state.qtd + "×", value: state.qtd * prices.miudo});
       material += state.qtd * prices.miudo;
     }
-    if (state.alimOn) {
-      lines.push({label:"Alimentação", value: prices.alim});
-    }
     if (state.andaimeOn) {
       lines.push({label:"Altura / andaime", value: prices.andaime});
       material += prices.custoAndaime;
@@ -1085,7 +1069,6 @@
     }
     if (state.infraOn) out.push("• Infraestrutura: " + state.infraPontos + " ponto(s), caixinha inclusa");
     if (state.andaimeOn) out.push("• Altura/andaime incluso");
-    if (state.alimOn) out.push("• Alimentação inclusa");
     if (state.deslocOn) out.push("• Deslocamento incluso (" + fmtNum(state.deslocKmTotal) + " km)");
     if (state.visitaOn) {
       out.push(state.visitaDesconta
@@ -1165,7 +1148,6 @@
     $("blockSuporte").classList.toggle("off", !state.instalacaoOn);
     $("blockMiudo").classList.toggle("off", !state.miudoOn);
     $("condAndaime").hidden = !state.andaimeOn;
-    $("condAlim").hidden = !state.alimOn;
     $("condDesloc").hidden = !state.deslocOn;
     $("condCartao").hidden = !state.cartaoOn;
 
