@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Calculadora de Orçamento — Instalação de Ar-Condicionado</title>
+<title>Calculadora de Orçamento — Instalação, Higienização e Capacitor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -232,15 +232,17 @@
       </span>
       <div>
         <h1>Calculadora de Orçamento</h1>
-        <p class="subtitle">Instalação de ar-condicionado</p>
+        <p class="subtitle">Instalação, higienização e troca de capacitor</p>
       </div>
     </div>
-    <p class="lead">Pare de chutar preço. Ligue os blocos, ajuste os metros e veja o mínimo, o ideal e o lucro — na hora.</p>
+    <p class="lead">Pare de chutar preço. Ligue só os serviços do orçamento, ajuste os valores e veja o mínimo, o ideal e o lucro — na hora.</p>
     <div class="chips">
       <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Visita técnica</span>
       <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tubulação + cabo PP</span>
       <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Infra e elétrica</span>
       <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Suporte na conta</span>
+      <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Higienização</span>
+      <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Troca de capacitor</span>
     </div>
   </div>
 </header>
@@ -376,11 +378,91 @@
     <div class="block-pad"></div>
   </section>
 
-  <!-- 3) Infraestrutura -->
+
+  <!-- 3) Higienização -->
+  <section class="block" id="blockHig">
+    <div class="block-head">
+      <span class="block-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.3 6 11a6 6 0 1 1-12 0c0-4.7 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>
+      <div class="titles"><h2>3 · Higienização</h2><p>Preço por aparelho, com desconto nos demais da mesma casa</p></div>
+      <button type="button" class="toggle" role="switch" data-toggle="higOn" aria-label="Ligar higienização"></button>
+    </div>
+    <p class="subtotal num" id="subHig"></p>
+    <div class="block-body">
+      <div>
+        <span class="field-label">Tipo de higienização</span>
+        <div class="seg" role="group" aria-label="Tipo de higienização" data-seg="higTipo" style="grid-template-columns:repeat(2,1fr)">
+          <button type="button" data-value="simples"><span class="seg-main">Simples</span><span class="seg-sub">filtros, frente e dreno</span></button>
+          <button type="button" data-value="completa"><span class="seg-main">Completa</span><span class="seg-sub">bolsa coletora + lavagem</span></button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <span class="field-label">Aparelhos para higienizar</span>
+          <div class="stepper" data-stepper="higQtd" data-step="1" data-min="1" data-max="20">
+            <button type="button" data-dir="-1" aria-label="Diminuir aparelhos para higienizar">−</button>
+            <span class="mid"><input class="num" inputmode="decimal" aria-label="Aparelhos para higienizar" /><span class="unit">un.</span></span>
+            <button type="button" data-dir="1" aria-label="Aumentar aparelhos para higienizar">+</button>
+          </div>
+        </div>
+        <div>
+          <span class="field-label" id="higLabel">Valor do 1º aparelho</span>
+          <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" id="higInput" aria-label="Valor do primeiro aparelho da higienização" /></span>
+        </div>
+      </div>
+      <div style="max-width:220px">
+        <span class="field-label">Desconto nos aparelhos adicionais (%)</span>
+        <span class="money"><input class="num" inputmode="decimal" id="higDescInput" aria-label="Desconto nos aparelhos adicionais em porcentagem" /><span class="rs">%</span></span>
+      </div>
+      <p class="hint" id="higHint"></p>
+    </div>
+    <div class="block-pad"></div>
+  </section>
+
+  <!-- 4) Troca de capacitor -->
+  <section class="block" id="blockCap">
+    <div class="block-head">
+      <span class="block-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2v7M5 9h14M5 15h14M12 15v7"/></svg></span>
+      <div class="titles"><h2>4 · Troca de capacitor</h2><p>Peça + mão de obra, sem esquecer nenhum dos dois</p></div>
+      <button type="button" class="toggle" role="switch" data-toggle="capOn" aria-label="Ligar troca de capacitor"></button>
+    </div>
+    <p class="subtotal num" id="subCap"></p>
+    <div class="block-body">
+      <div>
+        <span class="field-label">Qual capacitor</span>
+        <div class="seg" role="group" aria-label="Qual capacitor" data-seg="capTipo" style="grid-template-columns:repeat(3,1fr)">
+          <button type="button" data-value="compressor"><span class="seg-main">Compressor</span><span class="seg-sub">o mais comum</span></button>
+          <button type="button" data-value="ventilador"><span class="seg-main">Ventilador</span><span class="seg-sub">menor</span></button>
+          <button type="button" data-value="duplo"><span class="seg-main">Duplo</span><span class="seg-sub">comp. + vent.</span></button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <span class="field-label">Quantidade de trocas</span>
+          <div class="stepper" data-stepper="capQtd" data-step="1" data-min="1" data-max="20">
+            <button type="button" data-dir="-1" aria-label="Diminuir quantidade de trocas">−</button>
+            <span class="mid"><input class="num" inputmode="decimal" aria-label="Quantidade de trocas de capacitor" /><span class="unit">un.</span></span>
+            <button type="button" data-dir="1" aria-label="Aumentar quantidade de trocas">+</button>
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Mão de obra por troca</span>
+          <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" data-price="capMaoObra" aria-label="Mão de obra por troca de capacitor" /></span>
+        </div>
+      </div>
+      <div style="max-width:220px">
+        <span class="field-label" id="capPecaLabel">Valor da peça cobrado do cliente</span>
+        <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" id="capPecaInput" aria-label="Valor da peça cobrado do cliente" /></span>
+      </div>
+      <p class="hint">Confira a capacitância (µF) e a tensão na etiqueta do capacitor velho antes de comprar. Desligue a energia e descarregue o capacitor antes de mexer.</p>
+    </div>
+    <div class="block-pad"></div>
+  </section>
+
+  <!-- 5) Infraestrutura -->
   <section class="block" id="blockInfra">
     <div class="block-head">
       <span class="block-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12l-8.5 8.5a2.1 2.1 0 1 1-3-3L12 9M17.6 3.4l3 3L14 13l-3-3 6.6-6.6zM13 5l6 6"/></svg></span>
-      <div class="titles"><h2>3 · Infraestrutura</h2><p>Ponto embutido na obra, caixinha inclusa</p></div>
+      <div class="titles"><h2>5 · Infraestrutura</h2><p>Ponto embutido na obra, caixinha inclusa</p></div>
       <button type="button" class="toggle" role="switch" data-toggle="infraOn" aria-label="Ligar infraestrutura"></button>
     </div>
     <p class="subtotal num" id="subInfra"></p>
@@ -418,11 +500,11 @@
     <div class="block-pad"></div>
   </section>
 
-  <!-- 4) Parte elétrica -->
+  <!-- 6) Parte elétrica -->
   <section class="block" id="blockEletrica">
     <div class="block-head">
       <span class="block-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
-      <div class="titles"><h2>4 · Parte elétrica</h2><p>Serviço à parte — fora do preço da instalação</p></div>
+      <div class="titles"><h2>6 · Parte elétrica</h2><p>Serviço à parte — fora do preço da instalação</p></div>
       <button type="button" class="toggle" role="switch" data-toggle="eletricaOn" aria-label="Ligar parte elétrica"></button>
     </div>
     <p class="subtotal num" id="subEletrica"></p>
@@ -472,11 +554,11 @@
     <div class="block-pad"></div>
   </section>
 
-  <!-- 5) Suporte -->
+  <!-- 7) Suporte -->
   <section class="block" id="blockSuporte">
     <div class="block-head">
       <span class="block-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
-      <div class="titles"><h2>5 · Suporte da condensadora</h2><p>Não vem com o aparelho — nunca fica de fora</p></div>
+      <div class="titles"><h2>7 · Suporte da condensadora</h2><p>Não vem com o aparelho — nunca fica de fora</p></div>
     </div>
     <p class="subtotal num" id="subSuporte"></p>
     <div class="block-body">
@@ -507,11 +589,11 @@
     <div class="block-pad"></div>
   </section>
 
-  <!-- 6) Material miúdo -->
+  <!-- 8) Material miúdo -->
   <section class="block" id="blockMiudo">
     <div class="block-head">
       <span class="block-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
-      <div class="titles"><h2>6 · Material miúdo</h2><p>Consumíveis sem itemizar miudeza</p></div>
+      <div class="titles"><h2>8 · Material miúdo</h2><p>Consumíveis sem itemizar miudeza</p></div>
       <button type="button" class="toggle" role="switch" data-toggle="miudoOn" aria-label="Ligar material miúdo"></button>
     </div>
     <p class="subtotal num" id="subMiudo"></p>
@@ -525,11 +607,11 @@
     <div class="block-pad"></div>
   </section>
 
-  <!-- 7) Extras -->
+  <!-- 9) Extras -->
   <section class="block" id="blockExtras">
     <div class="block-head">
       <span class="block-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></span>
-      <div class="titles"><h2>7 · Extras</h2><p>Altura, deslocamento e cartão</p></div>
+      <div class="titles"><h2>9 · Extras</h2><p>Altura, deslocamento e cartão</p></div>
     </div>
     <div class="block-body">
       <div class="checkrow">
@@ -638,6 +720,22 @@
         <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" data-price="custoAndaime" aria-label="Custo do aluguel do andaime" /></span>
       </div>
       <div>
+        <span class="field-label">Custo produtos higienização / aparelho</span>
+        <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" data-price="custoHig" aria-label="Custo de produtos de higienização por aparelho" /></span>
+      </div>
+      <div>
+        <span class="field-label">Mão de obra mínima higienização / aparelho</span>
+        <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" data-price="maoObraHig" aria-label="Mão de obra mínima de higienização por aparelho" /></span>
+      </div>
+      <div>
+        <span class="field-label" id="custoCapLabel">Seu custo do capacitor</span>
+        <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" id="custoCapInput" aria-label="Seu custo do capacitor" /></span>
+      </div>
+      <div>
+        <span class="field-label">Mão de obra mínima capacitor / troca</span>
+        <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" data-price="maoObraCap" aria-label="Mão de obra mínima por troca de capacitor" /></span>
+      </div>
+      <div>
         <span class="field-label">Seu custo por km</span>
         <span class="money"><span class="rs">R$</span><input class="num" inputmode="decimal" data-price="custoDeslocKm" aria-label="Seu custo por km" /><span class="suffix">/km</span></span>
       </div>
@@ -658,7 +756,7 @@
       </button>
     </div>
     <ul class="lista" id="listaItems"></ul>
-    <p class="hint" id="listaEmpty" hidden>Ligue a instalação para gerar a lista.</p>
+    <p class="hint" id="listaEmpty" hidden>Ligue um serviço para gerar a lista.</p>
     <p class="lista-total num">Custo estimado desse material: <strong id="listaTotal"></strong></p>
   </section>
 
@@ -733,7 +831,11 @@
     miudo:20, andaime:280, deslocKm:3, cartaoPct:6,
     custoMetroTubulacao:62, custoInfraPonto:300, custoInfraMetro:20,
     custoEletricaKit:60, custoCabo25:8, custoCabo40:12, custoCabo60:17,
-    custoAndaime:140, custoDeslocKm:1.9, maoObraMinima:380, maoObraInfra:250
+    custoAndaime:140, custoDeslocKm:1.9, maoObraMinima:380, maoObraInfra:250,
+    higSimples:160, higCompleta:250, higDescontoPct:20,
+    capMaoObra:180, capPecaCompressor:80, capPecaVentilador:50, capPecaDuplo:110,
+    custoHig:25, maoObraHig:120,
+    custoCapCompressor:35, custoCapVentilador:25, custoCapDuplo:55, maoObraCap:120
   };
   var STORAGE_KEY = "calculadora-orcamento-precos-v1";
 
@@ -754,6 +856,8 @@
   var state = {
     visitaOn:true, visitaDesconta:false,
     instalacaoOn:true, qtd:1, btu:9000, metros:6,
+    higOn:false, higQtd:1, higTipo:"completa",
+    capOn:false, capQtd:1, capTipo:"compressor",
     infraOn:false, infraPontos:1, infraMetrosExtras:0,
     eletricaOn:false, eletricaMetros:8, bitola:"2.5", dificuldade:"media",
     suporteTipo:"parede", suporteModo:"incluso",
@@ -770,6 +874,11 @@
   var SUPORTE_LABEL = {parede:"Parede comum",reforcado:"Reforçado",telhado:"Telhado / mão francesa"};
   var DIFICULDADE_MULT = {facil:1,media:1.4,dificil:1.9};
   var DIFICULDADE_LABEL = {facil:"fácil",media:"média",dificil:"difícil"};
+  var HIG_KEY = {simples:"higSimples",completa:"higCompleta"};
+  var HIG_LABEL = {simples:"simples",completa:"completa"};
+  var CAP_PECA_KEY = {compressor:"capPecaCompressor",ventilador:"capPecaVentilador",duplo:"capPecaDuplo"};
+  var CAP_CUSTO_KEY = {compressor:"custoCapCompressor",ventilador:"custoCapVentilador",duplo:"custoCapDuplo"};
+  var CAP_LABEL = {compressor:"do compressor",ventilador:"do ventilador",duplo:"duplo (compressor + ventilador)"};
 
   var brl = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   function fmt(v){ return brl.format(Math.round(v*100)/100); }
@@ -822,6 +931,28 @@
           : "Suporte " + SUPORTE_LABEL[state.suporteTipo].toLowerCase() + " " + state.qtd + "×",
         value: state.suporteModo === "aparte" ? state.qtd * suporteValor : 0
       });
+    }
+    var higTotal = 0, capTotal = 0;
+    if (state.higOn) {
+      var higBase = prices[HIG_KEY[state.higTipo]];
+      var higAdicional = higBase * (1 - prices.higDescontoPct / 100);
+      higTotal = higBase + Math.max(0, state.higQtd - 1) * higAdicional;
+      lines.push({
+        label: "Higienização " + HIG_LABEL[state.higTipo] + " " + state.higQtd + " aparelho(s)" +
+          (state.higQtd > 1 ? " (adicionais com " + fmtNum(prices.higDescontoPct) + "% off)" : ""),
+        value: higTotal
+      });
+      material += state.higQtd * prices.custoHig;
+      maoObra += state.higQtd * prices.maoObraHig;
+    }
+    if (state.capOn) {
+      capTotal = state.capQtd * (prices.capMaoObra + prices[CAP_PECA_KEY[state.capTipo]]);
+      lines.push({
+        label: "Troca de capacitor " + CAP_LABEL[state.capTipo] + " " + state.capQtd + "× (peça + mão de obra)",
+        value: capTotal
+      });
+      material += state.capQtd * prices[CAP_CUSTO_KEY[state.capTipo]];
+      maoObra += state.capQtd * prices.maoObraCap;
     }
     if (state.infraOn) {
       lines.push({
@@ -884,6 +1015,15 @@
         "Suporte " + SUPORTE_LABEL[state.suporteTipo].toLowerCase() + " da condensadora — " + state.qtd + " un."
       );
     }
+    if (state.higOn) {
+      lista.push(
+        "Produto de higienização / bactericida — " + state.higQtd + " aparelho(s)",
+        state.higTipo === "completa" ? "Bolsa coletora + bombinha de lavagem — levar" : "Escova e pano de limpeza — levar"
+      );
+    }
+    if (state.capOn) {
+      lista.push("Capacitor " + CAP_LABEL[state.capTipo] + " — " + state.capQtd + " un. (conferir µF na etiqueta)");
+    }
     if (state.infraOn) {
       lista.push(
         "Caixinha de infra — " + state.infraPontos + " un.",
@@ -903,13 +1043,14 @@
 
     return {lines:lines, eletricaLines:eletricaLines, ideal:ideal, eletricaTotal:eletricaTotal,
       totalGeral:totalGeral, material:material, maoObra:maoObra, minimo:minimo, lucro:lucro,
-      margem:margem, cartaoTotal:cartaoTotal, metrosExtras:metrosExtras, lista:lista};
+      margem:margem, cartaoTotal:cartaoTotal, metrosExtras:metrosExtras, lista:lista,
+      higTotal:higTotal, capTotal:capTotal};
   }
 
   function whatsText(c){
     var out = [];
     var nome = state.clienteNome.trim();
-    out.push("Olá" + (nome ? ", " + nome : "") + "! Segue o orçamento da instalação ❄️");
+    out.push("Olá" + (nome ? ", " + nome : "") + "! Segue o orçamento do serviço ❄️");
     out.push("");
     if (state.instalacaoOn) {
       out.push(
@@ -918,6 +1059,13 @@
         "• Suporte " + SUPORTE_LABEL[state.suporteTipo].toLowerCase() + " da condensadora " +
           (state.suporteModo === "incluso" ? "incluso" : "cobrado à parte")
       );
+    }
+    if (state.higOn) {
+      out.push("• Higienização " + HIG_LABEL[state.higTipo] + " de " + state.higQtd + " aparelho(s)" +
+        (state.higTipo === "completa" ? " (lavagem com bolsa coletora)" : ""));
+    }
+    if (state.capOn) {
+      out.push("• Troca de capacitor " + CAP_LABEL[state.capTipo] + " (" + state.capQtd + "×, peça inclusa)");
     }
     if (state.infraOn) out.push("• Infraestrutura: " + state.infraPontos + " ponto(s), caixinha inclusa");
     if (state.andaimeOn) out.push("• Altura/andaime incluso");
@@ -928,7 +1076,7 @@
         : "• Visita técnica: " + fmt(prices.visita));
     }
     out.push("");
-    out.push("*Valor da instalação: " + fmt(c.ideal) + "* no Pix");
+    out.push("*Valor do serviço: " + fmt(c.ideal) + "* no Pix");
     if (state.eletricaOn) {
       out.push("");
       out.push("Parte elétrica (serviço à parte): *" + fmt(c.eletricaTotal) + "*");
@@ -993,6 +1141,8 @@
     /* Blocos ligados/desligados */
     $("blockVisita").classList.toggle("off", !state.visitaOn);
     $("blockInstalacao").classList.toggle("off", !state.instalacaoOn);
+    $("blockHig").classList.toggle("off", !state.higOn);
+    $("blockCap").classList.toggle("off", !state.capOn);
     $("blockInfra").classList.toggle("off", !state.infraOn);
     $("blockEletrica").classList.toggle("off", !state.eletricaOn);
     $("blockSuporte").classList.toggle("off", !state.instalacaoOn);
@@ -1004,6 +1154,8 @@
     /* Subtotais */
     $("subVisita").textContent = state.visitaDesconta ? "descontada ao fechar" : fmt(prices.visita);
     $("subInstalacao").textContent = fmt(state.qtd * prices[BTU_PRICE_KEY[state.btu]] + c.metrosExtras * prices.metroExtra);
+    $("subHig").textContent = fmt(c.higTotal);
+    $("subCap").textContent = fmt(c.capTotal);
     $("subInfra").textContent = fmt(state.infraPontos * prices.infraPonto + state.infraMetrosExtras * prices.infraMetroExtra);
     $("subEletrica").textContent = fmt(c.eletricaTotal) + " à parte";
     $("subSuporte").textContent = state.suporteModo === "incluso"
@@ -1022,6 +1174,14 @@
     $("suporteNote").textContent = state.suporteModo === "incluso"
       ? "Incluso no padrão: o custo já foi descontado do seu lucro e o suporte está na lista de material."
       : "Cobrado à parte: entrou no preço do cliente e na lista de material.";
+    $("higLabel").textContent = "Valor do 1º aparelho (" + HIG_LABEL[state.higTipo] + ")";
+    $("higHint").textContent = state.higTipo === "completa"
+      ? "Completa: lavagem com bolsa coletora — serpentina, turbina e dreno." +
+        (state.higQtd > 1 ? " Adicionais saem por " + fmt(prices.higCompleta * (1 - prices.higDescontoPct / 100)) + " cada." : "")
+      : "Simples: filtros, frente e dreno, sem lavagem profunda." +
+        (state.higQtd > 1 ? " Adicionais saem por " + fmt(prices.higSimples * (1 - prices.higDescontoPct / 100)) + " cada." : "");
+    $("capPecaLabel").textContent = "Valor da peça (" + CAP_LABEL[state.capTipo] + ")";
+    $("custoCapLabel").textContent = "Seu custo do capacitor (" + CAP_LABEL[state.capTipo] + ")";
     $("custoCaboLabel").textContent = "Custo cabo " + state.bitola.replace(".",",") + " mm²";
 
     /* Lista de material */
@@ -1077,7 +1237,10 @@
     {el:$("baseInput"), key:function(){ return BTU_PRICE_KEY[state.btu]; }},
     {el:$("caboInput"), key:function(){ return BITOLA_CHARGE_KEY[state.bitola]; }},
     {el:$("suporteInput"), key:function(){ return SUPORTE_KEY[state.suporteTipo]; }},
-    {el:$("custoCaboInput"), key:function(){ return BITOLA_COST_KEY[state.bitola]; }}
+    {el:$("custoCaboInput"), key:function(){ return BITOLA_COST_KEY[state.bitola]; }},
+    {el:$("higInput"), key:function(){ return HIG_KEY[state.higTipo]; }},
+    {el:$("capPecaInput"), key:function(){ return CAP_PECA_KEY[state.capTipo]; }},
+    {el:$("custoCapInput"), key:function(){ return CAP_CUSTO_KEY[state.capTipo]; }}
   ];
   dynamicInputs.forEach(function(d){
     d.el.addEventListener("input", function(){
@@ -1094,15 +1257,20 @@
   });
 
   var pctInput = $("cartaoPctInput");
-  pctInput.addEventListener("input", function(){
-    var v = parseFloat(pctInput.value.replace(",","."));
-    if (isFinite(v) && v >= 0 && v <= 30) {
-      prices.cartaoPct = v;
-      savePrices();
-      render();
-    }
-  });
-  pctInput.addEventListener("blur", function(){ pctInput.value = moneyText(prices.cartaoPct); });
+  var higDescInput = $("higDescInput");
+  function bindPct(input, key, max){
+    input.addEventListener("input", function(){
+      var v = parseFloat(input.value.replace(",","."));
+      if (isFinite(v) && v >= 0 && v <= max) {
+        prices[key] = v;
+        savePrices();
+        render();
+      }
+    });
+    input.addEventListener("blur", function(){ input.value = moneyText(prices[key]); });
+  }
+  bindPct(pctInput, "cartaoPct", 30);
+  bindPct(higDescInput, "higDescontoPct", 90);
 
   var toggleEls = Array.prototype.slice.call(document.querySelectorAll("[data-toggle]"));
   toggleEls.forEach(function(el){
@@ -1168,6 +1336,7 @@
       input.value = moneyText(prices[input.getAttribute("data-price")]);
     });
     pctInput.value = moneyText(prices.cartaoPct);
+    higDescInput.value = moneyText(prices.higDescontoPct);
     savePrices();
     render();
   });
@@ -1193,6 +1362,7 @@
       if (document.activeElement !== d.el) d.el.value = moneyText(prices[d.key()]);
     });
     if (document.activeElement !== pctInput) pctInput.value = moneyText(prices.cartaoPct);
+    if (document.activeElement !== higDescInput) higDescInput.value = moneyText(prices.higDescontoPct);
   }
 
   /* ---------- Copiar ---------- */
@@ -1230,7 +1400,7 @@
   });
   $("copyLista").addEventListener("click", function(){
     copyText(
-      "Lista de material — instalação " + fmtNum(state.btu) + " BTUs\n" +
+      "Lista de material — orçamento\n" +
       current.lista.map(function(i){ return "• " + i; }).join("\n"),
       this, "Copiado"
     );
