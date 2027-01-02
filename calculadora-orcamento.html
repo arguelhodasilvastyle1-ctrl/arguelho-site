@@ -22,6 +22,10 @@ h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;color:var(--navy);font-
 .cta{text-decoration:none;display:block;width:100%;text-align:center;background:var(--green);color:#fff;font-weight:800;font-size:17px;padding:17px;border-radius:14px;border:0;cursor:pointer;letter-spacing:.01em}
 .cta:active{transform:scale(.99)}
 .micro{text-align:center;color:var(--mut);font-size:13px;margin-top:11px}
+.who{margin-top:12px;font-size:15px;font-weight:700;color:var(--navy)}
+.total-note{color:var(--green);font-size:14px;font-weight:700;margin-top:6px}
+.guarantee-line{text-align:center;font-size:14px;font-weight:700;color:var(--navy);margin-top:12px}
+.demo-note{color:var(--mut);font-size:14px;margin-top:14px}
 section{padding:40px 0 4px}
 h2{font-size:24px;letter-spacing:-.015em;color:var(--navy);font-weight:800;margin-bottom:8px}
 .lead{color:var(--mut);font-size:16px;margin-bottom:18px}
@@ -52,13 +56,13 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0 44px}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo">ARGUELHO <span>CLIMATIZAÇÃO</span></div><div class="badge">ACESSO VITALÍCIO</div></header>
-<div class="hero"><div class="eyebrow">Calculadora de orçamento</div><h1>Você tá perdendo dinheiro no orçamento?</h1><p class="sub">Calcula o preço certo em segundos, direto do celular, antes de passar pro cliente.</p>
+<div class="hero"><div class="eyebrow">Calculadora de orçamento</div><h1>Você tá perdendo dinheiro no orçamento?</h1><p class="sub">Calcula o preço certo em segundos, direto do celular, antes de passar pro cliente.</p><p class="who">Pra instalador que passa preço na casa do cliente e não quer fechar no prejuízo.</p>
 <img src="img/instalador.png" alt="Instalador de ar-condicionado trabalhando">
-<div class="offer"><div class="price"><b>R$ 19,90</b><span>pagamento único</span></div>
+<div class="offer"><div class="price"><b>R$ 19,90</b><span>pagamento único</span></div><p class="total-note">R$ 19,90 total final no Pix, sem surpresa no checkout</p>
 <ul class="includes"><li>Instalação, material, deslocamento e sua sobra na tela</li><li>Valores editáveis e salvos no aparelho</li><li>Acesso vitalício, sem mensalidade</li><li>Funciona no celular, na obra</li></ul>
 <a class="cta" href="https://pay.cakto.com.br/r9hrfu6" onclick="fbq('track','InitiateCheckout',{value:19.90,currency:'BRL'})">QUERO A CALCULADORA — R$ 19,90</a>
-<p class="micro">Pix ou cartão · sem mensalidade · acesso no e-mail</p></div></div>
-<section><h2>Veja funcionando</h2><p class="lead">Demonstração rápida, direto ao ponto.</p><div class="demo"><label>VALOR DA INSTALAÇÃO (R$)</label><input id="v" type="number" value="600" oninput="calc()"><label>CUSTO DO MATERIAL (R$)</label><input id="m" type="number" value="180" oninput="calc()"><div class="result" id="r"></div></div>
+<p class="guarantee-line">🛡️ Garantia de 7 dias pra pedir reembolso, sem burocracia</p><p class="micro">Pix ou cartão · sem mensalidade · acesso no e-mail</p></div></div>
+<section><h2>Veja funcionando</h2><p class="lead">Não é promessa: testa você mesmo aqui, mudando os valores. É assim que a calculadora mostra sua sobra antes de você passar o preço.</p><div class="demo"><label>VALOR DA INSTALAÇÃO (R$)</label><input id="v" type="number" value="600" oninput="calc()"><label>CUSTO DO MATERIAL (R$)</label><input id="m" type="number" value="180" oninput="calc()"><div class="result" id="r"></div><p class="demo-note">Na ferramenta completa, você também lança o deslocamento, edita os valores do seu jeito e eles ficam salvos no aparelho pra próxima visita.</p></div>
 <script>function calc(){var v=+document.getElementById('v').value||0,m=+document.getElementById('m').value||0;document.getElementById('r').innerHTML='Sobra pra você: <b>R$ '+(v-m).toFixed(2).replace('.',',')+'</b> — antes de fechar, você já sabe se vale a pena.'}calc()</script></section>
 <section><h2>Como funciona</h2><div class="steps"><div class="step"><div class="num">1</div><p><b>Preenche os valores</b><br>Instalação, material e deslocamento.</p></div><div class="step"><div class="num">2</div><p><b>Vê sua sobra na hora</b><br>Sem chute, sem prejuízo escondido.</p></div><div class="step"><div class="num">3</div><p><b>Passa o preço com segurança</b><br>Cliente ouve número firme, você protege o lucro.</p></div></div></section>
 <section><div class="guarantee"><div class="shield">🛡️</div><div><h2 style="font-size:19px">Garantia de 7 dias</h2><p style="color:var(--mut);font-size:15px">Se não servir pra você, pede o reembolso em até 7 dias. Sem burocracia.</p></div></div></section>
